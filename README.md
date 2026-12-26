@@ -2,10 +2,10 @@
 
 Página web para mostrar y vender videos verticales animados. No necesita instalación: abre `index.html`.
 
-## Qué falta completar
-- **WhatsApp:** en `index.html`, busca `const WHATSAPP = ''` y escribe tu número con código de país, solo números.
-  Mientras esté vacío, el botón copia el mensaje en vez de enviarlo.
-- **Precios:** la página explica los paquetes sin precio. Agrégalos en la sección "Elige cuántos necesitas".
+## Contacto y precios
+- **WhatsApp:** en `index.html`, el número está en `const WHATSAPP` y en la sección `contacto`.
+- **Correo:** en la sección `contacto`.
+- **Precios:** 30 dólares por video. Están en los paquetes y en la lista del formulario.
 
 ## Cambiar las muestras
 Cada muestra es un par `nombre.mp4` + `nombre.jpg`. Agrégalos y suma una línea a la lista `videos` de `index.html`.

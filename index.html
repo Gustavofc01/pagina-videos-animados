@@ -52,6 +52,7 @@ header p{margin:20px 0 28px;font-size:19px}
 #contacto{background:var(--noche);color:#fff}
 #contacto .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:5vw}
 #contacto p{margin-top:16px}
+#contacto a{color:var(--sol);overflow-wrap:anywhere}
 form{display:grid;gap:16px}
 label{display:grid;gap:6px;font-weight:600}
 input,select,textarea{width:100%;min-height:48px;padding:10px 12px;border:2px solid #fff;border-radius:10px;background:#fff;color:var(--noche);font:16px Archivo,sans-serif}
@@ -110,11 +111,11 @@ footer{padding-block:24px;font-size:15px}
  <div class="in">
   <h2>Elige cuántos necesitas</h2>
   <div class="packs">
-   <div><b>1 video</b><h3>Para probar</h3><p>Un video de 20 a 40 segundos sobre un producto o servicio.</p></div>
-   <div><b>4 al mes</b><h3>Para publicar cada semana</h3><p>Cuatro videos con el mismo estilo y temas planificados.</p></div>
-   <div><b>8 al mes</b><h3>Para crecer en redes</h3><p>Dos videos por semana, con ideas nuevas cada mes.</p></div>
+   <div><b>$30</b><h3>1 video, para probar</h3><p>Un video de 20 a 40 segundos sobre un producto o servicio.</p></div>
+   <div><b>$120</b><h3>4 videos al mes</h3><p>Cuatro videos con el mismo estilo y temas planificados.</p></div>
+   <div><b>$240</b><h3>8 videos al mes</h3><p>Dos videos por semana, con ideas nuevas cada mes.</p></div>
   </div>
-  <p class="nota">El precio depende de la duración y del detalle. Se empieza con el 50 % por adelantado.</p>
+  <p class="nota">Precios en dólares estadounidenses: 30 por cada video. Se empieza con el 50 % por adelantado.</p>
  </div>
 </section>
 
@@ -123,10 +124,11 @@ footer{padding-block:24px;font-size:15px}
   <div>
    <h2>Cuéntame qué quieres mostrar</h2>
    <p>Completa los datos y se arma un mensaje listo para enviar. Esta página no guarda nada de lo que escribes.</p>
+   <p>WhatsApp: <a href="https://wa.me/18493869779">+1 849 386 9779</a><br>Correo: <a href="mailto:gustavofc472@gmail.com">gustavofc472@gmail.com</a></p>
   </div>
   <form id="pedido">
    <label for="negocio">Tu negocio<input id="negocio" required placeholder="Ejemplo: clínica dental"></label>
-   <label for="paquete">Cuántos videos<select id="paquete"><option>1 video</option><option>4 al mes</option><option>8 al mes</option></select></label>
+   <label for="paquete">Cuántos videos<select id="paquete"><option>1 video ($30)</option><option>4 al mes ($120)</option><option>8 al mes ($240)</option></select></label>
    <label for="idea">Qué quieres mostrar<textarea id="idea" required></textarea></label>
    <button class="boton" id="enviar">Copiar mensaje</button>
    <p id="aviso" role="status"></p>
@@ -139,7 +141,7 @@ footer{padding-block:24px;font-size:15px}
 <script>
 {
 // Escribe aquí tu WhatsApp con código de país, solo números. Vacío = el botón copia el mensaje.
-const WHATSAPP = '';
+const WHATSAPP = '18493869779';
 
 const videos = [
  ['oceano', 'El fondo del mar', 'Un recorrido con medidor de profundidad.'],
