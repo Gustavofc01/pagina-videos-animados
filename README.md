@@ -8,7 +8,7 @@ Página web para mostrar y vender videos verticales animados. No necesita instal
 - **Precios:** 30 dólares por video. Están en los paquetes y en la lista del formulario.
 
 ## Cambiar las muestras
-Cada muestra es un par `nombre.mp4` + `nombre.jpg`. Agrégalos y suma una línea a la lista `videos` de `index.html`.
+Cada muestra es un par `nombre.mp4` + `nombre.jpg`. Agrégalos y suma una línea a la lista `historias` (3D) o `videos` (2D) de `index.html`.
 
 ## Publicarla
 Settings → Pages → Deploy from a branch → `main` → `/ (root)`.

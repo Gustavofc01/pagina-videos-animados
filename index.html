@@ -33,7 +33,8 @@ header p{margin:20px 0 28px;font-size:19px}
 .trio img:nth-child(2){z-index:1}
 .trio img:last-child{transform:rotate(6deg) translate(-12%,6%)}
 
-.videos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:32px}
+.tipo{font-size:26px;margin-top:40px}
+.videos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:18px}
 .videos video{width:100%;aspect-ratio:9/16;border-radius:18px;background:var(--noche)}
 .videos h3{margin:14px 0 4px}
 
@@ -80,9 +81,9 @@ footer{padding-block:24px;font-size:15px}
    <a class="boton" href="#contacto">Pedir un video</a>
   </div>
   <div class="trio">
-   <img src="insomnio.jpg" alt="Escena animada: once días sin dormir" width="540" height="960">
-   <img src="oceano.jpg" alt="Escena animada: un submarino en el fondo del mar" width="540" height="960">
-   <img src="espacio.jpg" alt="Escena animada: un cohete despegando" width="540" height="960">
+   <img src="supermercado.jpg" alt="Escena animada: un presentador en un supermercado" width="540" height="960">
+   <img src="costurera.jpg" alt="Escena animada: una costurera y una clienta" width="540" height="960">
+   <img src="sonrisa.jpg" alt="Escena animada: un presentador frente a una casa" width="540" height="960">
   </div>
  </div>
 </header>
@@ -91,7 +92,10 @@ footer{padding-block:24px;font-size:15px}
  <div class="in">
   <h2>Mira cómo quedan</h2>
   <p style="margin-top:12px">Fragmentos de 20 segundos de videos propios. Toca uno para verlo con sonido.</p>
-  <div class="videos" id="lista"></div>
+  <h3 class="tipo">Historias en 3D</h3>
+  <div class="videos" id="lista3d"></div>
+  <h3 class="tipo">Explicaciones en 2D</h3>
+  <div class="videos" id="lista2d"></div>
  </div>
 </section>
 
@@ -143,6 +147,14 @@ footer{padding-block:24px;font-size:15px}
 // Escribe aquí tu WhatsApp con código de país, solo números. Vacío = el botón copia el mensaje.
 const WHATSAPP = '18493869779';
 
+const historias = [
+ ['costurera', 'La costurera', 'Un drama contado con miradas y gestos.'],
+ ['supermercado', 'El supermercado', 'Un concurso con personajes exagerados.'],
+ ['sonrisa', 'La mansión', 'Comedia con un presentador y sus concursantes.'],
+ ['circulo', 'El círculo', 'Un reto entre cuatro participantes.'],
+ ['mudanza', 'La mudanza', 'Un jefe difícil y dos ayudantes con carácter.'],
+ ['rifa', 'La rifa', 'Un premio que levanta sospechas en la plaza.']
+];
 const videos = [
  ['oceano', 'El fondo del mar', 'Un recorrido con medidor de profundidad.'],
  ['espacio', '¿Hasta dónde llegamos?', 'Una comparación de alturas, paso a paso.'],
@@ -151,8 +163,10 @@ const videos = [
  ['ajolote', 'El ajolote', 'Curiosidades de un animal.'],
  ['cleopatra', 'Cleopatra y las pirámides', 'Historia en una línea de tiempo.']
 ];
-document.getElementById('lista').innerHTML = videos.map(([id, t, d]) =>
+const pinta = (id, lista) => document.getElementById(id).innerHTML = lista.map(([id, t, d]) =>
  `<article><video controls playsinline preload="none" poster="${id}.jpg" src="${id}.mp4" aria-label="${t}"></video><h3>${t}</h3><p>${d}</p></article>`).join('');
+pinta('lista3d', historias);
+pinta('lista2d', videos);
 
 const todos = [...document.querySelectorAll('video')];
 todos.forEach(v => v.addEventListener('play', () => todos.forEach(o => o !== v && o.pause())));
