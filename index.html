@@ -43,7 +43,8 @@ header p{margin:20px 0 28px;font-size:19px}
 .pasos li{border-top:4px solid var(--noche);padding-top:14px}
 .pasos li p{margin-top:6px}
 
-.packs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:32px;border-block:3px solid var(--noche)}
+.packs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:18px;border-block:3px solid var(--noche)}
+.packs.uno{grid-template-columns:minmax(0,1fr)}
 .packs div{padding:24px}
 .packs div+div{border-left:3px solid var(--noche)}
 .packs b{display:block;font:400 44px/1.1 "Archivo Black",Impact,sans-serif;color:var(--rojo)}
@@ -114,12 +115,17 @@ footer{padding-block:24px;font-size:15px}
 <section>
  <div class="in">
   <h2>Elige cuántos necesitas</h2>
+  <h3 class="tipo">Historias en 3D</h3>
+  <div class="packs uno">
+   <div><b>$60</b><h3>por video</h3><p>Una historia de hasta 60 segundos, con personajes en 3D.</p></div>
+  </div>
+  <h3 class="tipo">Explicaciones en 2D</h3>
   <div class="packs">
    <div><b>$30</b><h3>1 video, para probar</h3><p>Un video de 20 a 40 segundos sobre un producto o servicio.</p></div>
    <div><b>$120</b><h3>4 videos al mes</h3><p>Cuatro videos con el mismo estilo y temas planificados.</p></div>
    <div><b>$240</b><h3>8 videos al mes</h3><p>Dos videos por semana, con ideas nuevas cada mes.</p></div>
   </div>
-  <p class="nota">Precios en dólares estadounidenses: 30 por cada video. Se empieza con el 50 % por adelantado.</p>
+  <p class="nota">Precios en dólares estadounidenses. Se empieza con el 50 % por adelantado.</p>
  </div>
 </section>
 
@@ -132,7 +138,7 @@ footer{padding-block:24px;font-size:15px}
   </div>
   <form id="pedido">
    <label for="negocio">Tu negocio<input id="negocio" required placeholder="Ejemplo: clínica dental"></label>
-   <label for="paquete">Cuántos videos<select id="paquete"><option>1 video ($30)</option><option>4 al mes ($120)</option><option>8 al mes ($240)</option></select></label>
+   <label for="paquete">Qué video quieres<select id="paquete"><option>1 video en 3D ($60)</option><option>1 video en 2D ($30)</option><option>4 videos en 2D al mes ($120)</option><option>8 videos en 2D al mes ($240)</option></select></label>
    <label for="idea">Qué quieres mostrar<textarea id="idea" required></textarea></label>
    <button class="boton" id="enviar">Copiar mensaje</button>
    <p id="aviso" role="status"></p>
@@ -175,7 +181,7 @@ const $ = id => document.getElementById(id);
 if (WHATSAPP) $('enviar').textContent = 'Enviar por WhatsApp';
 $('pedido').addEventListener('submit', async e => {
  e.preventDefault();
- const texto = `Hola, quiero un video animado.\nNegocio: ${$('negocio').value}\nCantidad: ${$('paquete').value}\nIdea: ${$('idea').value}`;
+ const texto = `Hola, quiero un video animado.\nNegocio: ${$('negocio').value}\nVideo: ${$('paquete').value}\nIdea: ${$('idea').value}`;
  if (WHATSAPP) { window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`, '_blank', 'noopener'); return; }
  try { await navigator.clipboard.writeText(texto); $('aviso').textContent = 'Mensaje copiado. Ya puedes pegarlo en un chat.'; }
  catch { $('aviso').textContent = texto; }
