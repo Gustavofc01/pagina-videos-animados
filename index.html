@@ -33,6 +33,11 @@ header p{margin:20px 0 28px;font-size:19px}
 .trio img:nth-child(2){z-index:1}
 .trio img:last-child{transform:rotate(6deg) translate(-12%,6%)}
 
+.anuncio{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:5vw;align-items:center;margin-top:28px}
+.anuncio video{width:100%;aspect-ratio:9/16;border-radius:18px;background:var(--noche)}
+.anuncio h3{font-size:clamp(24px,3vw,34px)}
+.anuncio p{margin-top:14px}
+.anuncio .boton{margin-top:24px}
 .tipo{font-size:26px;margin-top:40px}
 .videos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:18px}
 .videos video{width:100%;aspect-ratio:9/16;border-radius:18px;background:var(--noche)}
@@ -65,6 +70,8 @@ footer{padding-block:24px;font-size:15px}
 @media(max-width:820px){
  header .in,#contacto .in{grid-template-columns:minmax(0,1fr);gap:36px}
  .videos,.pasos ol{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+ .anuncio{grid-template-columns:minmax(0,1fr);gap:24px}
+ .anuncio video{max-width:340px;margin:auto}
  .packs{grid-template-columns:minmax(0,1fr)}
  .packs div+div{border-left:0;border-top:3px solid var(--noche)}
 }
@@ -92,7 +99,17 @@ footer{padding-block:24px;font-size:15px}
 <section id="muestras">
  <div class="in">
   <h2>Mira cómo quedan</h2>
-  <p style="margin-top:12px">Fragmentos de 20 segundos de videos propios. Toca uno para verlo con sonido.</p>
+  <p style="margin-top:12px">Toca un video para verlo con sonido.</p>
+  <div class="anuncio">
+   <video controls playsinline preload="none" poster="hamburgueseria.jpg" src="hamburgueseria.mp4" aria-label="Anuncio de muestra para una hamburguesería"></video>
+   <div>
+    <h3>Anuncio para un negocio</h3>
+    <p>Así se vería una hamburguesería: el producto en grande, una promoción clara y cómo pedir, todo en 20 segundos.</p>
+    <p>Es un video en 2D completo. «Brasa Bum» es una marca inventada para esta muestra.</p>
+    <a class="boton" id="uno2d" href="#contacto">Quiero uno así por $30</a>
+   </div>
+  </div>
+  <p class="nota">Los siguientes son fragmentos de 20 segundos de historias propias.</p>
   <h3 class="tipo">Historias en 3D</h3>
   <div class="videos" id="lista3d"></div>
   <h3 class="tipo">Explicaciones en 2D</h3>
@@ -178,6 +195,7 @@ const todos = [...document.querySelectorAll('video')];
 todos.forEach(v => v.addEventListener('play', () => todos.forEach(o => o !== v && o.pause())));
 
 const $ = id => document.getElementById(id);
+$("uno2d").addEventListener("click", () => { $("paquete").selectedIndex = 1; });
 if (WHATSAPP) $('enviar').textContent = 'Enviar por WhatsApp';
 $('pedido').addEventListener('submit', async e => {
  e.preventDefault();
